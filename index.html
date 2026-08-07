@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MMM Cottage — Property Management System</title>
+  <meta name="description" content="Property management system for MMM Cottage." />
+  <meta name="theme-color" content="#0a1d3a" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+
+  <!-- Bootstrap Icons (per design brief) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- SheetJS, used only by the Customers module for "Export Customer History to Excel" -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+  <!-- Chart.js, used only by the Reports module for the Income vs Expense and Monthly Revenue charts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+
+  <!-- jsPDF, used only by the Reports module for "Export Report to PDF" -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages/settings.css" />
+  <link rel="stylesheet" href="css/pages/rooms.css" />
+  <link rel="stylesheet" href="css/pages/bookings.css" />
+  <link rel="stylesheet" href="css/pages/customers.css" />
+  <link rel="stylesheet" href="css/pages/expenses.css" />
+  <link rel="stylesheet" href="css/pages/reports.css" />
+  <link rel="stylesheet" href="css/pages/partners.css" />
+
+  <script>
+    /**
+     * Runtime configuration. Set these two values after you deploy the
+     * Apps Script Web App (Deploy > New deployment > Web app) and copy
+     * its URL here. Kept out of the JS bundle so this is the one place
+     * to edit per environment (dev/staging/prod) without touching code.
+     */
+    window.MMM_CONFIG = {
+      API_BASE_URL: 'https://script.google.com/macros/s/AKfycby7OqBV4PlZIXGWDMoqpePOcjJW-YNGweprurrxvtFg-aLuLBfAWVsLOoiholmFRbW4xA/exec',
+      API_TOKEN: 'mmm2419'
+    };
+  </script>
+</head>
+<body>
+  <div id="app-root">
+    <!-- The router renders the entire shell (sidebar/header/bottom-nav/page) here -->
+    <div class="state-panel" style="padding-top:80px;">
+      <i class="bi bi-hourglass-split"></i>
+      <h3>Loading MMM Cottage…</h3>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
