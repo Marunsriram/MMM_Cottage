@@ -1,0 +1,221 @@
+/* ============================================================
+   MMM Cottage PMS — layout.css
+   App shell: header, sidebar (desktop), bottom nav (mobile)
+   ============================================================ */
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: var(--header-height) 1fr;
+  grid-template-areas:
+    "sidebar header"
+    "sidebar main";
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  grid-area: header;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--header-height);
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sp-6);
+  gap: var(--sp-4);
+}
+
+.app-header__search {
+  flex: 1;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: var(--sp-2) var(--sp-4);
+  color: var(--text-secondary);
+}
+
+.app-header__search input {
+  border: 0;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: var(--fs-sm);
+  color: var(--text-primary);
+}
+
+.app-header__right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.app-header__clock {
+  text-align: right;
+  line-height: 1.2;
+}
+.app-header__clock .time { font-weight: 700; font-size: var(--fs-base); color: var(--text-primary); }
+.app-header__clock .date { font-size: var(--fs-xs); color: var(--text-muted); }
+
+.app-header__avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--navy-700);
+  color: var(--text-on-navy);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: var(--fs-sm);
+  flex-shrink: 0;
+}
+
+/* ---------- Sidebar (desktop) ---------- */
+.app-sidebar {
+  grid-area: sidebar;
+  background: var(--navy-950);
+  color: var(--text-on-navy);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.app-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-5) var(--sp-5);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.app-sidebar__brand-mark {
+  width: 36px; height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--navy-500);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800;
+  font-size: var(--fs-sm);
+  color: white;
+}
+
+.app-sidebar__brand-name { font-weight: 700; font-size: var(--fs-base); }
+.app-sidebar__brand-sub { font-size: var(--fs-xs); color: var(--text-on-navy-muted); }
+
+.app-nav {
+  flex: 1;
+  padding: var(--sp-4) var(--sp-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+
+.app-nav__item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-3);
+  border-radius: var(--radius-sm);
+  color: var(--text-on-navy-muted);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.app-nav__item i { font-size: 17px; width: 20px; text-align: center; }
+
+.app-nav__item:hover {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-on-navy);
+}
+
+.app-nav__item.is-active {
+  background: var(--navy-500);
+  color: white;
+}
+
+.app-sidebar__footer {
+  padding: var(--sp-4) var(--sp-5);
+  border-top: 1px solid rgba(255,255,255,0.08);
+  font-size: var(--fs-xs);
+  color: var(--text-on-navy-muted);
+}
+
+/* ---------- Main content ---------- */
+.app-main {
+  grid-area: main;
+  padding: var(--sp-6);
+  max-width: var(--content-max);
+  width: 100%;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-6);
+  flex-wrap: wrap;
+}
+
+.page-header h1 { font-size: var(--fs-xl); color: var(--text-primary); }
+.page-header p { color: var(--text-secondary); font-size: var(--fs-sm); margin-top: 4px; }
+
+/* ---------- Bottom nav (mobile) ---------- */
+.app-bottom-nav {
+  display: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "main";
+  }
+  .app-sidebar { display: none; }
+
+  .app-main { padding: var(--sp-4); padding-bottom: calc(var(--bottom-nav-height) + var(--sp-6)); }
+
+  .app-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: var(--bottom-nav-height);
+    background: var(--navy-950);
+    z-index: 40;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 -4px 16px rgba(10,29,58,0.18);
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .app-bottom-nav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    color: var(--text-on-navy-muted);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: var(--sp-2);
+    flex: 1;
+  }
+
+  .app-bottom-nav__item i { font-size: 19px; }
+  .app-bottom-nav__item.is-active { color: white; }
+
+  .app-header__search { display: none; }
+}
+
+@media (max-width: 560px) {
+  .app-header { padding: 0 var(--sp-4); }
+  .app-header__clock { display: none; }
+}

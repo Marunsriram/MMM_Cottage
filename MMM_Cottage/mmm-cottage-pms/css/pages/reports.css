@@ -1,0 +1,15 @@
+/* ============================================================
+   reports.css — Reports page styles.
+   Stat cards and .card reuse existing component styles; this file
+   only handles the two-chart grid collapsing to one column on mobile.
+   ============================================================ */
+
+.reports-chart-grid {
+  grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 800px) {
+  .reports-chart-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,19 @@
+/* ============================================================
+   rooms.css — page-specific tweaks for the Rooms module.
+   Most visual language (cards, badges, buttons) comes from
+   components.css; this file only holds Rooms-specific layout.
+   ============================================================ */
+
+#rooms-grid .card {
+  transition: box-shadow 0.14s ease, transform 0.14s ease;
+}
+
+#rooms-grid .card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 480px) {
+  #rooms-grid .nav-card-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
