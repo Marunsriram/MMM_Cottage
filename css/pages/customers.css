@@ -1,0 +1,48 @@
+/* ============================================================
+   customers.css — Customer List page styles.
+   Same responsive table-to-card pattern used by bookings.css.
+   ============================================================ */
+
+.customer-table tbody tr:hover {
+  background: var(--navy-50);
+}
+
+@media (max-width: 900px) {
+  .customer-table thead {
+    display: none;
+  }
+
+  .customer-table, .customer-table tbody, .customer-table tr, .customer-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .customer-table tr {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 16px;
+  }
+
+  .customer-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .customer-table td {
+    border-bottom: none;
+    padding: 4px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    text-align: right;
+  }
+
+  .customer-table td[data-label]::before {
+    content: attr(data-label);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    text-align: left;
+  }
+}
