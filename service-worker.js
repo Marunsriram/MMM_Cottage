@@ -12,7 +12,7 @@
  * the new build instead of serving a stale cached copy.
  */
 
-const CACHE_VERSION = 'mmm-cottage-v14';
+const CACHE_VERSION = 'mmm-cottage-v15';
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 
 const SHELL_ASSETS = [
