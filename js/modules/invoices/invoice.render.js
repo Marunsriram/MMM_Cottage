@@ -35,9 +35,7 @@ export function renderInvoiceHtml(booking, settings, { forPrint = false } = {}) 
   const invoiceDate = booking.createdAt ? formatShortDate(booking.createdAt) : formatShortDate(new Date());
 
   return `
-    <div class="invoice-doc" style="position:relative; font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:#101828; max-width:720px; margin:0 auto; ${forPrint ? 'padding:40px;' : 'padding:8px;'}">
-
-      ${renderStatusStamp(balanceDue)}
+    <div class="invoice-doc" style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif; color:#101828; max-width:720px; margin:0 auto; ${forPrint ? 'padding:40px;' : 'padding:8px;'}">
 
       <!-- Header -->
       <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:3px solid #0a1d3a; padding-bottom:18px; margin-bottom:24px;">
@@ -99,6 +97,7 @@ export function renderInvoiceHtml(booking, settings, { forPrint = false } = {}) 
           <tr><td style="padding:8px 10px; color:#5a6b85;">Advance Paid</td><td style="padding:8px 10px; text-align:right; color:#5a6b85;">${money(booking.advance)}</td></tr>
           ${booking.finalBalancePaid ? `<tr><td style="padding:8px 10px; color:#5a6b85;">Balance Paid</td><td style="padding:8px 10px; text-align:right; color:#5a6b85;">${money(booking.finalBalancePaid)}</td></tr>` : ''}
           <tr style="font-weight:800;"><td style="padding:10px; border-top:2px solid #0a1d3a;">Balance Due</td><td style="padding:10px; text-align:right; border-top:2px solid #0a1d3a; color:${balanceDue > 0 ? '#d97706' : '#16a34a'};">${money(balanceDue)}</td></tr>
+          ${renderStatusStampRow(balanceDue)}
           <tr><td style="padding:8px 10px; color:#5a6b85;">Payment Type</td><td style="padding:8px 10px; text-align:right; color:#5a6b85;">${booking.paymentMethod || '—'}</td></tr>
         </tbody>
       </table>
@@ -123,16 +122,24 @@ export function renderInvoiceHtml(booking, settings, { forPrint = false } = {}) 
     </div>`;
 }
 
-function renderStatusStamp(balanceDue) {
+/**
+ * Payment-status stamp — now an ordinary table row right after Balance
+ * Due (was previously a page-absolute-positioned element in the top
+ * corner, which is what this replaces). The tilt is a CSS transform on
+ * a small inline-block badge inside a normally-flowed table cell, not
+ * absolute positioning relative to the invoice — so it never overlaps
+ * any other row.
+ */
+function renderStatusStampRow(balanceDue) {
   const isPaid = balanceDue <= 0;
   const label = isPaid ? 'PAID' : 'PARTIALLY PAID';
   const color = isPaid ? '#16a34a' : '#d97706';
-  // Rotated corner stamp — doesn't sit over the payment table, so it
-  // never obscures the actual figures, per instruction.
   return `
-    <div style="position:absolute; top:18px; right:-8px; transform:rotate(18deg); border:3px solid ${color}; color:${color}; font-weight:800; font-size:15px; letter-spacing:0.06em; padding:6px 16px; border-radius:8px; opacity:0.85; pointer-events:none;">
-      ${label}
-    </div>`;
+    <tr>
+      <td colspan="2" style="padding:8px 10px 4px; text-align:right;">
+        <span style="display:inline-block; border:2px solid ${color}; color:${color}; font-weight:800; font-size:12.5px; letter-spacing:0.05em; padding:4px 14px; border-radius:6px; transform:rotate(-4deg);">${label}</span>
+      </td>
+    </tr>`;
 }
 
 function escapeHtml(str = '') {
