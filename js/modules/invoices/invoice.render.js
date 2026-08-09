@@ -105,7 +105,7 @@ export function renderInvoiceHtml(booking, settings, { forPrint = false } = {}) 
       ${booking.remarks ? `<div style="font-size:12px; color:#5a6b85; margin-bottom:20px;"><strong>Remarks:</strong> ${escapeHtml(booking.remarks)}</div>` : ''}
 
       <!-- Footer -->
-      <div style="border-top:1px solid #e3e8f0; padding-top:20px; margin-top:8px; display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px;">
+      <div style="border-top:1px solid #e3e8f0; padding-top:20px; margin-top:8px;">
         <div style="font-size:12px; color:#5a6b85; line-height:1.8;">
           <div style="font-weight:700; color:#0a1d3a; font-size:13.5px; margin-bottom:4px;">Thank you for choosing ${escapeHtml(settings.businessName || 'MMM Cottage')}.</div>
           ${settings.phone ? `<div>${formatPhone(settings.phone)}</div>` : ''}
@@ -113,11 +113,6 @@ export function renderInvoiceHtml(booking, settings, { forPrint = false } = {}) 
           ${settings.invoiceFooter ? `<div style="white-space:pre-line; margin-top:6px;">${escapeHtml(settings.invoiceFooter)}</div>` : ''}
           <div style="margin-top:10px; font-style:italic; color:#93a1b8;">This is a computer-generated invoice. No signature required.</div>
         </div>
-        ${settings.upiQrUrl ? `
-          <div style="text-align:center; flex-shrink:0;">
-            <img src="${settings.upiQrUrl}" alt="UPI QR" style="width:88px;height:88px;object-fit:contain;border:1px solid #e3e8f0;border-radius:8px;padding:4px;" />
-            <div style="font-size:10.5px; color:#93a1b8; margin-top:4px;">Scan to pay</div>
-          </div>` : ''}
       </div>
     </div>`;
 }

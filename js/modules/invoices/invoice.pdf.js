@@ -3,23 +3,24 @@
  *
  * "Download PDF" — captures the SAME HTML that invoice.render.js
  * produces for the on-screen Preview (via html2canvas), then embeds
- * that capture into a jsPDF document. This is deliberate: there is no
- * separate, hand-drawn PDF layout here anymore — the preview and the
- * downloaded/shared PDF are now guaranteed to be the same design,
- * because they're built from the exact same renderInvoiceHtml() output.
+ * that capture into a jsPDF document. There is no separate, hand-drawn
+ * PDF layout here — the preview and the downloaded/shared PDF are the
+ * same design, because they're built from the exact same
+ * renderInvoiceHtml() output.
  *
  * Flow: renderInvoiceHtml() -> offscreen DOM -> html2canvas capture ->
  * jsPDF image embed -> save.
- *
- * Logo/UPI QR are pre-loaded as data URLs before rendering, both so the
- * images are guaranteed fully loaded before capture (per requirement)
- * and so html2canvas doesn't hit a CORS-tainted-canvas failure trying
- * to read pixels from a cross-origin Drive URL.
  */
 
 import { renderInvoiceHtml } from './invoice.render.js';
 
-async function toDataUrl(url) {
+function extractDriveFileId(url) {
+  if (!url) return '';
+  const match = url.match(/[?&]id=([^&]+)/) || url.match(/\/d\/([^/]+)/);
+  return match ? match[1] : '';
+}
+
+async function attemptImageToDataUrl(url) {
   if (!url) return '';
   try {
     const img = await new Promise((resolve, reject) => {
@@ -35,28 +36,49 @@ async function toDataUrl(url) {
     canvas.getContext('2d').drawImage(img, 0, 0);
     return canvas.toDataURL('image/png');
   } catch (err) {
-    return ''; // CORS-blocked or failed to load — invoice still generates without it
+    return '';
   }
 }
 
 /**
+ * Converts the logo URL to a data URL for embedding into the PDF.
+ * Google Drive's thumbnail endpoint (what Settings stores logoUrl as)
+ * often doesn't send the CORS headers needed for canvas pixel readback
+ * — the image still *displays* fine via a plain <img src>, which is
+ * why it shows correctly in Preview, but reading it back to embed in
+ * the PDF was silently failing and leaving that spot blank. The
+ * googleusercontent CDN serving the SAME underlying file (same Drive
+ * file ID, same logo — nothing swapped) is generally more
+ * CORS-permissive for exactly this use case, so it's tried as a
+ * fallback before giving up.
+ */
+async function toDataUrl(url) {
+  const direct = await attemptImageToDataUrl(url);
+  if (direct) return direct;
+
+  const fileId = extractDriveFileId(url);
+  if (fileId) {
+    const fallback = await attemptImageToDataUrl(`https://lh3.googleusercontent.com/d/${fileId}`);
+    if (fallback) return fallback;
+  }
+
+  return '';
+}
+
+/**
  * Renders the invoice into an off-screen container and returns it,
- * with every <img> guaranteed fully decoded before resolving — the
- * explicit "ensure images are fully loaded before PDF capture" step.
+ * with every <img> guaranteed fully decoded before resolving — ensures
+ * the logo is fully loaded before html2canvas captures anything.
  */
 async function buildCaptureElement(booking, settings) {
-  const [logoDataUrl, qrDataUrl] = await Promise.all([
-    toDataUrl(settings.logoUrl),
-    toDataUrl(settings.upiQrUrl)
-  ]);
+  const logoDataUrl = await toDataUrl(settings.logoUrl);
 
-  // Same settings object, just with the two image URLs swapped for
-  // already-loaded data URLs — renderInvoiceHtml()'s output is otherwise
+  // Same settings object, just with the logo URL swapped for an
+  // already-loaded data URL — renderInvoiceHtml()'s output is otherwise
   // untouched, so this is still the exact same design/markup as Preview.
   const settingsForCapture = {
     ...settings,
-    logoUrl: logoDataUrl || (settings.logoUrl ? settings.logoUrl : ''),
-    upiQrUrl: qrDataUrl || (settings.upiQrUrl ? settings.upiQrUrl : '')
+    logoUrl: logoDataUrl || settings.logoUrl || ''
   };
 
   const container = document.createElement('div');
