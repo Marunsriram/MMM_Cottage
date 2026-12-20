@@ -59,7 +59,8 @@ The frontend communicates with a Google Apps Script service. **Do not treat valu
 
 - Rotate any credential or token that has been exposed.
 - Remove secrets from the frontend and repository history where applicable.
-- Enforce authorization and validation in the backend.
+- **Important:** the current client sends a shared API token from browser JavaScript. Any value shipped to a browser is visible to users and must not be treated as a secret, even if it has recently been rotated. Replace this pattern with an authentication design that does not expose a shared secret before using real customer or financial data.
+- Enforce authorization and validation in the backend. The backend should fail closed if its required authentication configuration is missing.
 - Use test data in screenshots and demonstrations.
 - Never commit customer identity documents, phone numbers, or booking records.
 
